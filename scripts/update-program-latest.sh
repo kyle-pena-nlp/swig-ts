@@ -28,7 +28,12 @@ cd $PROGRAM_DIR
 
 echo "Program directory updated!"
 echo "building swig program..."
-cargo build-sbf --arch v1 -- -q > /dev/null 2>&1
+cargo build-sbf --arch sbfv1
+
+if [ $? -ne 0 ]; then
+    echo "❌ Failed to build swig program"
+    exit 1
+fi
 
 # Find and copy the built program file (remove the duplicate cp command)
 if [ -f target/deploy/swig.so ]; then
